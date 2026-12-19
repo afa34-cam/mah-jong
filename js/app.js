@@ -430,6 +430,7 @@ function renderHome() {
       ? `<span class="badge done">${esc(t('finished'))}</span>`
       : `<span class="badge live">${tile(WIND_CHARS[s.windIndex], 'xs')} ${esc(roundName(s.windIndex))}</span>`;
     return `
+      <div class="game-card-wrap">
       <a class="game-card" href="#/game/${encodeURIComponent(g.id)}">
         <div class="game-card-top">
           <h3>${esc(g.name)}</h3>
@@ -441,7 +442,9 @@ function renderHome() {
           <span>${s.rows.length ? `${esc(s.finished ? t('winner') : t('leading'))}: <strong>${esc(g.players[leader])}</strong> ${fmt(s.totals[leader])}` : esc(t('notStarted'))}</span>
           <span>${esc(new Date(g.updatedAt).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }))}</span>
         </p>
-      </a>`;
+      </a>
+      <button class="card-delete" data-delete-game="${esc(g.id)}" aria-label="${esc(t('deleteGame'))}: ${esc(g.name)}" title="${esc(t('deleteGame'))}">×</button>
+      </div>`;
   }).join('');
 
   app.innerHTML = `
@@ -483,6 +486,9 @@ function renderHome() {
       toast(t(ERROR_TEXT[err.code] || 'errBadFile'));
     }
   };
+  $$('[data-delete-game]').forEach((b) => {
+    b.onclick = () => deleteGame(games.find((g) => g.id === b.dataset.deleteGame));
+  });
   store.requestPersistence();
 }
 
@@ -879,23 +885,28 @@ function gameMenu(game, s) {
     }
   });
   $('#reopen', dlg)?.addEventListener('click', () => { game.finishedManually = false; store.saveGame(game); dlg.close(); render(); });
-  $('#delete', dlg).onclick = async () => {
-    dlg.close();
-    const ok = await confirmDialog({
-      title: t('deleteGameQ', game.name),
-      body: `<p class="muted">${t('deleteGameBody', store.BIN_DAYS)}</p>`,
-      ok: t('deleteGame'),
-      danger: true,
-      typeToConfirm: game.name,
-    });
-    if (!ok) return;
-    store.binGame(game.id);
-    navigate('#/');
-    toast(t('movedToBin', game.name), {
-      action: t('undo'),
-      onAction: () => { store.restoreGame(game.id); render(); toast(t('gameRestored', game.name)); },
-    });
-  };
+  $('#delete', dlg).onclick = () => { dlg.close(); deleteGame(game); };
+}
+
+/**
+ * Moves a game to Recently deleted, after typing its name to confirm.
+ * Used by the X on the home screen and by the game's ⋯ menu.
+ */
+async function deleteGame(game) {
+  const ok = await confirmDialog({
+    title: t('deleteGameQ', game.name),
+    body: `<p class="muted">${t('deleteGameBody', store.BIN_DAYS)}</p>`,
+    ok: t('deleteGame'),
+    danger: true,
+    typeToConfirm: game.name,
+  });
+  if (!ok) return;
+  store.binGame(game.id);
+  navigate('#/');
+  toast(t('movedToBin', game.name), {
+    action: t('undo'),
+    onAction: () => { store.restoreGame(game.id); render(); toast(t('gameRestored', game.name)); },
+  });
 }
 
 // ---------- recently deleted ----------

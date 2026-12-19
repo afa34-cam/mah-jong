@@ -277,6 +277,28 @@ details.rules summary { cursor: pointer; font-family: var(--serif); font-weight:
   transition: transform 0.12s ease;
 }
 .game-card:hover { transform: translateY(-1px); }
+/* The X sits on top of the card's top-right corner, outside the link. */
+.game-card-wrap { position: relative; }
+.game-card-wrap .game-card-top { padding-right: 2rem; }
+.card-delete {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.card-delete:hover { background: var(--paper-2); color: var(--down); }
+.card-delete:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .game-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 .game-card h3 { font-size: 1.15rem; margin: 0; }
 .game-card p { margin: 0.25rem 0 0; }
