@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Mah Jong</title>
+  <meta name="description" content="Keep score of your mah jong games. Private: all data stays on your device.">
+  <meta name="theme-color" content="#f5efe2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mah Jong">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/version.js"></script>
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="dragon left" aria-hidden="true"></div>
+  <div class="dragon right" aria-hidden="true"></div>
+  <div id="app"></div>
+  <footer class="site-footer">© 2026 · v<span id="app-version"></span> · <span id="built-by">Built by Arwen with Claude Opus 5.5</span></footer>
+  <noscript><p class="wrap">This scorekeeper needs JavaScript turned on.</p></noscript>
+</body>
+</html>

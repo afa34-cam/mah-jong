@@ -1,0 +1,16 @@
+{
+  "name": "Mah Jong Scorekeeper",
+  "short_name": "Mah Jong",
+  "description": "Keep score of your mah jong games. All data stays on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5efe2",
+  "theme_color": "#b3261e",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
