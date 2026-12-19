@@ -64,24 +64,27 @@ body {
 }
 
 /* Dragons from the original app, as a faint ink drawing in the side margins of wide screens.
-   The artwork is black lines on white, so "multiply" lets only the lines show. */
+   The PNGs are transparent except for the lines, and are used as a mask: the lines
+   take the ink colour of the current theme, so they work the same in every browser. */
 .dragon {
   position: fixed;
   top: 80px;
   width: 252px;
   height: 600px;
-  background: url("../assets/dragon_left.gif") no-repeat center / contain;
-  mix-blend-mode: multiply;
+  background-color: var(--ink);
+  -webkit-mask: url("../assets/dragon_left.png") no-repeat center / contain;
+  mask: url("../assets/dragon_left.png") no-repeat center / contain;
   opacity: 0.16;
   pointer-events: none;
   display: none;
 }
 .dragon.left { left: 0; }
-.dragon.right { right: 0; background-image: url("../assets/dragon_right.gif"); }
+.dragon.right { -webkit-mask-image: url("../assets/dragon_right.png"); mask-image: url("../assets/dragon_right.png"); }
+.dragon.right { right: 0; }
+/* Only where they fit beside the page: the game page is wider than the others. */
 @media (min-width: 1280px) { .dragon { display: block; } }
-/* Dark theme: flip to light lines on dark. brightness+contrast first turn the grey
-   fill of the eye into solid black, so the whole drawing ends up one colour. */
-[data-theme="dark"] .dragon { filter: brightness(0.6) contrast(8) invert(1) sepia(1) saturate(3) hue-rotate(-10deg); mix-blend-mode: screen; opacity: 0.22; }
+@media (max-width: 1439px) { body:has(.wrap.wide) .dragon { display: none; } }
+[data-theme="dark"] .dragon { background-color: var(--gold); opacity: 0.16; }
 
 #app { position: relative; z-index: 1; flex: 1 0 auto; }
 

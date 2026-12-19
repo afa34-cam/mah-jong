@@ -18,8 +18,8 @@ const FILES = [
   'assets/icon-180.png',
   'assets/icon-192.png',
   'assets/icon-512.png',
-  'assets/dragon_left.gif',
-  'assets/dragon_right.gif',
+  'assets/dragon_left.png',
+  'assets/dragon_right.png',
 ];
 
 // Download every file up front so the app works offline straight away.
